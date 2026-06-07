@@ -33,11 +33,11 @@ jobs:
       - name: Shell syntax
         run: bash -n scripts/pacman-autoupdate.sh
 
-      - name: systemd syntax
-        run: systemd-analyze verify systemd/pacman-autoupdate.service systemd/pacman-autoupdate.timer
+      - name: Repo doctor
+        run: make doctor
 
       - name: Makefile dry run
-        run: make -n help doctor install enable disable uninstall status logs
+        run: make -n help install enable disable uninstall status logs
 
       - name: Generated-file guard
         run: |

@@ -50,7 +50,10 @@ validate-shell:
 	@bash -n "$(SCRIPT)"
 
 validate-systemd:
-	@systemd-analyze verify "$(SERVICE)" "$(TIMER)"
+	@tmpdir="$$(mktemp -d)"; \
+	trap 'rm -rf "$$tmpdir"' EXIT; \
+	sed 's#ExecStart=$(PREFIX)/sbin/pacman-autoupdate#ExecStart=$(SCRIPT)#' "$(SERVICE)" > "$$tmpdir/$(SERVICE_NAME)"; \
+	systemd-analyze verify "$$tmpdir/$(SERVICE_NAME)" "$(TIMER)"
 
 install:
 	$(SUDO) install -Dm755 "$(SCRIPT)" "$(PREFIX)/sbin/pacman-autoupdate"
