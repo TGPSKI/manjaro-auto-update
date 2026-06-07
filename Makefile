@@ -40,9 +40,10 @@ validate: doctor
 
 validate-tools:
 	@missing=0; \
-	for cmd in bash flock grep install pacman systemctl tee; do \
+	for cmd in bash flock grep install sed systemctl systemd-analyze tee; do \
 	  if command -v "$$cmd" >/dev/null 2>&1; then echo "ok: $$cmd"; else echo "missing: $$cmd"; missing=1; fi; \
 	done; \
+	if command -v pacman >/dev/null 2>&1; then echo "ok: pacman"; else echo "watch: pacman not found; expected on target Manjaro hosts only"; fi; \
 	if command -v needrestart >/dev/null 2>&1; then echo "ok: needrestart"; else echo "watch: needrestart not found; script will use conservative fallback"; fi; \
 	exit $$missing
 
