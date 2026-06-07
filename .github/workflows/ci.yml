@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+jobs:
+  hygiene:
+    name: Repo Hygiene (linux/amd64)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+
+      - name: Show toolchain
+        run: |
+          bash --version
+          systemd-analyze --version || true
+          make --version
+
+      - name: Shell syntax
+        run: bash -n scripts/pacman-autoupdate.sh
+
+      - name: systemd syntax
+        run: systemd-analyze verify systemd/pacman-autoupdate.service systemd/pacman-autoupdate.timer
+
+      - name: Makefile dry run
+        run: make -n help doctor install enable disable uninstall status logs
+
+      - name: Generated-file guard
+        run: |
+          test ! -d .venv
+          test ! -d __pycache__

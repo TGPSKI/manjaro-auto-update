@@ -1,0 +1,10 @@
+[Unit]
+Description=Automatic Manjaro package update
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/pacman-autoupdate
+Nice=19
+IOSchedulingClass=idle

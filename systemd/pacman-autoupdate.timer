@@ -1,0 +1,11 @@
+[Unit]
+Description=Run automatic Manjaro package updates every other night
+
+[Timer]
+OnCalendar=*-*-1/2 06:00:00
+RandomizedDelaySec=2h
+Persistent=true
+Unit=pacman-autoupdate.service
+
+[Install]
+WantedBy=timers.target
