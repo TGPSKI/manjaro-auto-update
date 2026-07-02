@@ -36,7 +36,7 @@ reboot_required=0
 
 if command -v needrestart >/dev/null 2>&1; then
   # needrestart can identify an obsolete kernel after package upgrades.
-  if needrestart --batch -q -k 2>"$needrestart_log"; then
+  if needrestart -b -q -k 2>"$needrestart_log"; then
     log "No reboot required"
   else
     needrestart_exit=$?
